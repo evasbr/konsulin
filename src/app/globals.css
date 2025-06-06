@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "github-markdown-css/github-markdown.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -119,4 +120,117 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* MARKDOWN PROSE */
+
+/* Custom prose style override */
+.prose {
+  --tw-prose-body: theme("colors.zinc.800");
+  --tw-prose-headings: theme("colors.zinc.900");
+  --tw-prose-lead: theme("colors.zinc.700");
+  --tw-prose-links: theme("colors.blue.600");
+  --tw-prose-bold: theme("colors.zinc.900");
+  --tw-prose-counters: theme("colors.zinc.600");
+  --tw-prose-bullets: theme("colors.zinc.400");
+  --tw-prose-hr: theme("colors.zinc.300");
+  --tw-prose-quotes: theme("colors.zinc.900");
+  --tw-prose-quote-borders: theme("colors.zinc.200");
+  --tw-prose-captions: theme("colors.zinc.500");
+  --tw-prose-code: theme("colors.zinc.900");
+  --tw-prose-pre-code: theme("colors.zinc.100");
+  --tw-prose-pre-bg: theme("colors.zinc.800");
+  --tw-prose-th-borders: theme("colors.zinc.300");
+  --tw-prose-td-borders: theme("colors.zinc.200");
+  color: var(--tw-prose-body);
+  background-color: transparent;
+}
+
+.prose {
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.prose h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.prose h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose ul li {
+  list-style-type: disc;
+  margin-bottom: 0.25rem;
+}
+
+.prose ol li {
+  list-style-type: decimal;
+  margin-bottom: 0.25rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid #d1d5db; /* Tailwind zinc-300 */
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.prose blockquote {
+  border-left: 4px solid #d1d5db;
+  padding-left: 1rem;
+  color: #4b5563; /* Tailwind zinc-600 */
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.prose code {
+  background-color: #f3f4f6; /* Tailwind zinc-100 */
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.prose pre {
+  background-color: #1f2937; /* Tailwind zinc-800 */
+  color: #f9fafb; /* Tailwind zinc-50 */
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }

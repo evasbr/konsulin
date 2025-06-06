@@ -16,6 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Facebook, Instagram, Twitter } from "lucide-react";
 import { cn } from "@/lib/utils"; // helper classNames
+import { useRouter } from "next/navigation";
 
 const platforms = [
   { key: "instagram", label: "Instagram", icon: Instagram },
@@ -35,6 +36,8 @@ const formSchema = z.object({
 type FormSchema = z.infer<typeof formSchema>;
 
 export default function SocialMediaPage() {
+  const router = useRouter();
+
   const [selectedPlatform, setSelectedPlatform] = useState<null | string>(null);
   const [socialMediaData, setSocialMediaData] = useState<
     Record<string, FormSchema>
@@ -115,7 +118,12 @@ export default function SocialMediaPage() {
         Kamu juga bisa lewati dulu langkah ini dan mendaftarkan sosial media
         kapan saja nanti ✨
       </p>
-      <Button className="w-full" size={"lg"} variant={"default"}>
+      <Button
+        onClick={() => router.replace("/dashboard")}
+        className="w-full"
+        size={"lg"}
+        variant={"default"}
+      >
         Selesai
       </Button>
 

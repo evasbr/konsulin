@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 // Enum untuk category dan digitalisasi
 const categoryEnum = z.enum([
@@ -37,10 +38,9 @@ const categoryEnum = z.enum([
 
 const digitalizationEnum = z.enum([
   "none",
-  "social-media",
-  "marketplace",
-  "professional",
-  "website",
+  "self-promote-social-media",
+  "with-employees-social-media",
+  "big-promotion",
 ]);
 
 // Schema Form
@@ -65,6 +65,8 @@ const formSchema = z.object({
 type BusinessFormValues = z.infer<typeof formSchema>;
 
 export default function BusinessInfoPage() {
+  const router = useRouter();
+
   const form = useForm<BusinessFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -82,9 +84,9 @@ export default function BusinessInfoPage() {
     name: "product",
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const onSubmit = (values: BusinessFormValues) => {
-    alert(JSON.stringify(values, null, 2));
-    console.log("SUBMIT:", values);
+    router.push("/register/social-media-info");
   };
 
   return (
@@ -263,7 +265,7 @@ export default function BusinessInfoPage() {
                   product_name: "",
                   description: "",
                   type: "",
-                  price: 1, // default harga 1 agar valid
+                  price: 1,
                 })
               }
             >
@@ -286,12 +288,15 @@ export default function BusinessInfoPage() {
                   </FormControl>
                   <SelectContent>
                     <SelectItem value="none">Belum sama sekali</SelectItem>
-                    <SelectItem value="social-media">Media sosial</SelectItem>
-                    <SelectItem value="marketplace">Marketplace</SelectItem>
-                    <SelectItem value="professional">
-                      Jasa profesional
+                    <SelectItem value="self-promote-social-media">
+                      Menggunakan sosial media sendiri
                     </SelectItem>
-                    <SelectItem value="website">Website sendiri</SelectItem>
+                    <SelectItem value="with-employees-social-media">
+                      Menggunakan jasa profesional/pekerja
+                    </SelectItem>
+                    <SelectItem value="big-promotion">
+                      Memiliki jejaring promosi digital yang luas
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />

@@ -15,13 +15,17 @@ import {
 } from "@/components/ui/form";
 import AuthLayout from "@/components/layout/auth-layout";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import data from "@/data/dummy-data";
 
 const formSchema = z.object({
   email: z.string().email({ message: "Email tidak valid" }),
-  password: z.string().min(8, { message: "Minimal 8 karakter" }),
+  password: z.string().min(1, { message: "Password wajib diisi" }),
 });
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -30,9 +34,29 @@ export default function LoginPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    alert(`Form submitted : ${values}`);
-  }
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    const isEmailCorrect = values.email === data.user.email;
+    const isPasswordCorrect = values.password === data.user.password;
+
+    if (!isEmailCorrect || !isPasswordCorrect) {
+      // Tambahkan error di field tertentu
+      if (!isEmailCorrect) {
+        form.setError("email", {
+          type: "manual",
+          message: "Email tidak ditemukan",
+        });
+      }
+      if (!isPasswordCorrect) {
+        form.setError("password", {
+          type: "manual",
+          message: "Password salah",
+        });
+      }
+      return;
+    }
+
+    router.replace("/dashboard");
+  };
 
   return (
     <AuthLayout

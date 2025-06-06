@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/form";
 import AuthLayout from "@/components/layout/auth-layout";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const formSchema = z
   .object({
@@ -28,6 +29,7 @@ const formSchema = z
   });
 
 export default function RegisterPage() {
+  const router = useRouter();
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -37,8 +39,9 @@ export default function RegisterPage() {
     },
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function onSubmit(values: z.infer<typeof formSchema>) {
-    alert(`Form submitted : ${values}`);
+    router.replace("/register/personal-info");
   }
 
   return (

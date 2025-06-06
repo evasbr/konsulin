@@ -1,13 +1,5 @@
-import { Button } from "@/components/ui/button";
+import { redirect } from "next/navigation";
+
 export default function Home() {
-  return (
-    <div>
-      <Button>a</Button>
-      <Button variant={"destructive"}>destructive</Button>
-      <Button variant={"ghost"}>ghost</Button>
-      <Button variant={"link"}>link</Button>
-      <Button variant={"outline"}>outline</Button>
-      <Button variant={"secondary"}>secondary</Button>
-    </div>
-  );
+  redirect("/login");
 }

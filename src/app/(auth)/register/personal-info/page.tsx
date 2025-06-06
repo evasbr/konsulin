@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
   fullName: z.string().min(1, "Nama wajib diisi"),
@@ -33,6 +34,8 @@ const formSchema = z.object({
 });
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,8 +46,9 @@ export default function LoginPage() {
     },
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function onSubmit(values: z.infer<typeof formSchema>) {
-    alert(`Form submitted : ${values}`);
+    router.push("/register/business-info");
   }
 
   return (
